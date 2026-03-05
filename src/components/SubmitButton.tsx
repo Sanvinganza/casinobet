@@ -1,6 +1,11 @@
 import { useFormContext } from '../context/FormContext';
+import { DeviceType } from '../hooks/useMediaQuery';
 
-const SubmitButton = () => {
+interface SubmitButtonProps {
+  device: DeviceType;
+}
+
+const SubmitButton = ({ device }: SubmitButtonProps) => {
   const { isSubmitting, formData } = useFormContext();
 
   return (

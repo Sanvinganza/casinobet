@@ -1,15 +1,24 @@
 import React, { ReactNode } from 'react';
+import { DeviceType } from '../hooks/useMediaQuery';
 
 interface CheckboxProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   label?: ReactNode;
-  isMobile?: boolean;
+  device: DeviceType;
 }
 
-const Checkbox: React.FC<CheckboxProps> = ({ checked, onChange, label, isMobile = false }) => {
+const Checkbox: React.FC<CheckboxProps> = ({ checked, onChange, label, device }) => {
+  const getLabelWidth = () => {
+    switch(device) {
+      case 'mobile': return 'w-full';
+      case 'tablet': return 'w-[300px]';
+      default: return 'w-[354px]';
+    }
+  };
+
   return (
-    <label className="flex items-center gap-2 cursor-pointer group">
+    <label className="flex items-start gap-2 cursor-pointer group">
       <input 
         type="checkbox" 
         className="hidden" 
@@ -37,7 +46,7 @@ const Checkbox: React.FC<CheckboxProps> = ({ checked, onChange, label, isMobile 
       </div>
       
       {label && (
-        <span className={`${isMobile ? 'w-full' : 'w-[354px]'} text-[#BBC6F2] text-[11px] leading-[14px] group-hover:text-white transition-colors duration-150`}>
+        <span className={`${getLabelWidth()} text-[#BBC6F2] text-[11px] leading-[14px] group-hover:text-white transition-colors duration-150`}>
           {label}
         </span>
       )}

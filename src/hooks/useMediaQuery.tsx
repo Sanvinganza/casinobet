@@ -1,17 +1,27 @@
 import { useState, useEffect } from 'react';
 
-export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false);
+export type DeviceType = 'mobile' | 'tablet' | 'desktop';
+
+export function useMediaQuery(): DeviceType {
+  const [device, setDevice] = useState<DeviceType>('desktop');
 
   useEffect(() => {
-    const media = window.matchMedia(query);
-    if (media.matches !== matches) {
-      setMatches(media.matches);
-    }
-    const listener = () => setMatches(media.matches);
-    window.addEventListener('resize', listener);
-    return () => window.removeEventListener('resize', listener);
-  }, [matches, query]);
+    const checkDevice = () => {
+      const width = window.innerWidth;
+      
+      if (width < 768) {
+        setDevice('mobile');
+      } else if (width >= 768 && width < 1280) {
+        setDevice('tablet');
+      } else {
+        setDevice('desktop');
+      }
+    };
 
-  return matches;
+    checkDevice();
+    window.addEventListener('resize', checkDevice);
+    return () => window.removeEventListener('resize', checkDevice);
+  }, []);
+
+  return device;
 }

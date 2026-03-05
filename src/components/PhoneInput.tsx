@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { DeviceType } from '../hooks/useMediaQuery';
 
 interface PhoneInputProps {
     value: string;
     onChange: (value: string) => void;
     error?: string;
-    isMobile?: boolean;
+    device: DeviceType;
 }
 
-const PhoneInput: React.FC<PhoneInputProps> = ({ value, onChange, error, isMobile = false }) => {
+const PhoneInput: React.FC<PhoneInputProps> = ({ value, onChange, error, device }) => {
     const [touched, setTouched] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
 
@@ -51,6 +52,14 @@ const PhoneInput: React.FC<PhoneInputProps> = ({ value, onChange, error, isMobil
     };
 
     const showError = touched && error && value.length > 0;
+    
+    const getPlaceholder = () => {
+        switch(device) {
+            case 'mobile': return "(29) 12";
+            case 'tablet': return "(29) 123-45-67";
+            default: return "(29) 123-45-67";
+        }
+    };
 
     return (
         <div className="flex flex-col w-full gap-[4px]">
@@ -71,7 +80,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({ value, onChange, error, isMobil
                     onBlur={handleBlur}
                     className="w-full h-full bg-[#F1F3F6] rounded-[6px] pl-[59px] pr-[14px] text-[13px] outline-none transition-all duration-150"
                     style={{ border: `1px solid ${showError ? '#F91717' : '#E8EAF0'}` }}
-                    placeholder={isMobile ? "(29) 12" : "(29) 123-45-67"}
+                    placeholder={getPlaceholder()}
                 />
             </div>
             
