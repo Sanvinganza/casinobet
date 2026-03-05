@@ -4,9 +4,10 @@ interface PasswordInputProps {
     value: string;
     onChange: (value: string) => void;
     error?: string;
+    isMobile?: boolean;
 }
 
-const PasswordInput: React.FC<PasswordInputProps> = ({ value, onChange, error }) => {
+const PasswordInput: React.FC<PasswordInputProps> = ({ value, onChange, error, isMobile = false }) => {
     const [isFocused, setIsFocused] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
@@ -25,7 +26,7 @@ const PasswordInput: React.FC<PasswordInputProps> = ({ value, onChange, error })
                     onBlur={() => setIsFocused(false)}
                     className="w-full h-full bg-[#F1F3F6] rounded-[6px] pl-[14px] pr-[48px] text-[13px] outline-none transition-all duration-150"
                     style={{ border: `1px solid ${error ? '#F91717' : '#E8EAF0'}` }}
-                    placeholder="Придумайте пароль"
+                    placeholder={isMobile ? "Придумайте пароль" : "Придумайте пароль"}
                 />
 
                 <button

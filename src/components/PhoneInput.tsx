@@ -4,9 +4,10 @@ interface PhoneInputProps {
     value: string;
     onChange: (value: string) => void;
     error?: string;
+    isMobile?: boolean;
 }
 
-const PhoneInput: React.FC<PhoneInputProps> = ({ value, onChange, error }) => {
+const PhoneInput: React.FC<PhoneInputProps> = ({ value, onChange, error, isMobile = false }) => {
     const [touched, setTouched] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
 
@@ -70,7 +71,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({ value, onChange, error }) => {
                     onBlur={handleBlur}
                     className="w-full h-full bg-[#F1F3F6] rounded-[6px] pl-[59px] pr-[14px] text-[13px] outline-none transition-all duration-150"
                     style={{ border: `1px solid ${showError ? '#F91717' : '#E8EAF0'}` }}
-                    placeholder="(29) 123-45-67"
+                    placeholder={isMobile ? "(29) 12" : "(29) 123-45-67"}
                 />
             </div>
             

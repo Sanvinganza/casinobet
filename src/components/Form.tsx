@@ -62,10 +62,11 @@ const Form: React.FC<FormProps> = ({ isMobile = false }) => {
         }
     };
 
-    const formWidth = isMobile ? '279px' : '380px';
+    const formWidth = isMobile ? '100%' : '380px';
+    const paddingClass = isMobile ? 'py-[36px] px-[48px]' : '';
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col items-center gap-[22px]" style={{ width: formWidth }}>
+        <form onSubmit={handleSubmit(onSubmit)} className={`flex flex-col items-center gap-[22px] ${paddingClass}`} style={{ width: formWidth }}>
             <h2 className="w-full text-white font-roboto font-medium text-[23px] leading-[28px]">
                 Регистрация
             </h2>
@@ -75,12 +76,14 @@ const Form: React.FC<FormProps> = ({ isMobile = false }) => {
                     value={phoneValue || ''}
                     onChange={(val) => setValue('phone', val, { shouldValidate: true })}
                     error={errors.phone?.message}
+                    isMobile={isMobile}
                 />
 
                 <PasswordInput
                     value={passwordValue || ''}
                     onChange={(val) => setValue('password', val, { shouldValidate: true })}
                     error={errors.password?.message}
+                    isMobile={isMobile}
                 />
             </div>
 
@@ -93,9 +96,10 @@ const Form: React.FC<FormProps> = ({ isMobile = false }) => {
                             Мне больше 21 года.<br /> Я согласен и принимаю{' '}
                             <span className="underline">«Правила приема ставок»</span>
                             {' '}и{' '}
-                            <span className="underline">«Политику<br /> конфиденциальности»</span>
+                            <span className="underline">«Политику{!isMobile && <br />} конфиденциальности»</span>
                         </>
                     }
+                    isMobile={isMobile}
                 />
 
                 <Checkbox
@@ -106,10 +110,11 @@ const Form: React.FC<FormProps> = ({ isMobile = false }) => {
                             Я принимаю участие и согласен с <span className="underline">условиями бонуса</span>
                         </>
                     }
+                    isMobile={isMobile}
                 />
             </div>
 
-            <SubmitButton isMobile={isMobile} />
+            <SubmitButton />
 
             {submitStatus === 'error' && (
                 <div className="text-[#F91717] text-[13px] text-center w-full">

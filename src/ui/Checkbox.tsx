@@ -4,9 +4,10 @@ interface CheckboxProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   label?: ReactNode;
+  isMobile?: boolean;
 }
 
-const Checkbox: React.FC<CheckboxProps> = ({ checked, onChange, label }) => {
+const Checkbox: React.FC<CheckboxProps> = ({ checked, onChange, label, isMobile = false }) => {
   return (
     <label className="flex items-center gap-2 cursor-pointer group">
       <input 
@@ -20,7 +21,7 @@ const Checkbox: React.FC<CheckboxProps> = ({ checked, onChange, label }) => {
         className={`
           min-w-[18px] min-h-[18px] 
           rounded-[4px] 
-          flex items-center justify-center
+          flex items-center justify-center mt-[2px]
           transition-colors duration-150
           ${checked 
             ? 'bg-[#5AB828]' 
@@ -36,7 +37,7 @@ const Checkbox: React.FC<CheckboxProps> = ({ checked, onChange, label }) => {
       </div>
       
       {label && (
-        <span className="text-[#BBC6F2] text-[11px] leading-[14px] group-hover:text-white transition-colors duration-150">
+        <span className={`${isMobile ? 'w-full' : 'w-[354px]'} text-[#BBC6F2] text-[11px] leading-[14px] group-hover:text-white transition-colors duration-150`}>
           {label}
         </span>
       )}
