@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+#root {
+  font-size: 14px;
+  font-weight: 400;
+  color: #000000;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+}
+
+@keyframes scale-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.1);
+  }
+}
+
+* {
+  overflow: hidden;
+}
+
+.animate-scale-pulse {
+  animation: scale-pulse 1.5s ease-in-out infinite;
+}
